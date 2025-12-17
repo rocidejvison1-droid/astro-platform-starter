@@ -1,0 +1,496 @@
+---
+// Shafran Premium - Single Page E-Commerce Application
+---
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shafran Premium - Erëza më e çmuar në botë</title>
+  <meta name="description" content="Shafran Premium - Blini shafran të pastër natyral, çaj shafrani dhe produkte të tjera cilësore.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #fff8e1;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    nav {
+      background: linear-gradient(135deg, #8b0000, #a52a2a);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .menu {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .menu button {
+      padding: 10px 20px;
+      background: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+      color: #8b0000;
+      transition: all 0.3s ease;
+    }
+
+    .menu button:hover {
+      background: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    .section {
+      display: none;
+      padding: 30px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      color: #8b0000;
+      border-bottom: 3px solid #ffd700;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: #a52a2a;
+      margin-top: 25px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin: 8px 0;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      width: 200px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card p {
+      padding: 10px;
+      margin: 0;
+      text-align: center;
+      font-weight: bold;
+      color: #8b0000;
+    }
+
+    .product {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .product img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .product h3 {
+      margin: 0 0 10px 0;
+      color: #8b0000;
+    }
+
+    .product p {
+      margin: 5px 0;
+      color: #666;
+    }
+
+    .product strong {
+      display: block;
+      font-size: 1.3rem;
+      color: #ffd700;
+      background: #8b0000;
+      padding: 5px 15px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+
+    .product button {
+      background: linear-gradient(135deg, #8b0000, #a52a2a);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .product button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(139,0,0,0.4);
+    }
+
+    #cart h2 {
+      margin-bottom: 20px;
+    }
+
+    #cartList {
+      list-style: none;
+      padding: 0;
+    }
+
+    #cartList li {
+      background: white;
+      padding: 15px;
+      margin: 8px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #total {
+      font-size: 1.5rem;
+      color: #8b0000;
+      background: #ffd700;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    #orderForm {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    #orderForm input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 8px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    #orderForm input:focus {
+      outline: none;
+      border-color: #8b0000;
+    }
+
+    #orderForm button {
+      width: 100%;
+      background: linear-gradient(135deg, #8b0000, #a52a2a);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+    }
+
+    #orderForm button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 5px 20px rgba(139,0,0,0.4);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #8b0000, #a52a2a);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cards {
+        justify-content: center;
+      }
+
+      .product {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .product img {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h1>Shafran Premium</h1>
+  <div class="menu">
+    <button onclick="showSection('home')">Shtëpi</button>
+    <button onclick="showSection('products')">Produktet</button>
+    <button onclick="showSection('cart')">Shporta</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <h2>Mirë se vini në Shafran Premium</h2>
+  <p>
+    Shafrani është një nga erëzat më të çmuara në botë.
+    Përdoret në gatime, çajra dhe për shëndetin e trupit.
+  </p>
+
+  <h3>Si përdoret shafrani?</h3>
+  <ul>
+    <li>Infuzohet në ujë të ngrohtë për 10 minuta</li>
+    <li>Përdoret në oriz, mish, ëmbëlsira</li>
+    <li>Për çaj relaksues</li>
+  </ul>
+
+  <h3>Receta të shpejta</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1604908177522-432a03c91e42?w=400&h=300&fit=crop" alt="Oriz me Shafran">
+      <p>Oriz me Shafran</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?w=400&h=300&fit=crop" alt="Çaj Shafrani">
+      <p>Çaj Shafrani</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600180758890-6b94519f2ef6?w=400&h=300&fit=crop" alt="Maskë për Lëkurë">
+      <p>Maskë për Lëkurë</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <h2>Produktet Tona</h2>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&h=300&fit=crop" alt="Shafran i Pastër">
+    <div>
+      <h3>Shafran i Pastër</h3>
+      <p>100% natyral – aromë intensive</p>
+      <strong>15€ / gram</strong>
+      <button onclick="addToCart('Shafran i Pastër', 15)">Shto në Shportë</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1604908554161-96b9b0e27d3b?w=400&h=300&fit=crop" alt="Çaj Shafrani">
+    <div>
+      <h3>Çaj Shafrani</h3>
+      <p>Për relaks dhe energji</p>
+      <strong>20€</strong>
+      <button onclick="addToCart('Çaj Shafrani', 20)">Shto në Shportë</button>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="section">
+  <h2>Shporta</h2>
+  <ul id="cartList"></ul>
+  <h3 id="total">Totali: 0€</h3>
+
+  <h3>Porosit (Cash on Delivery)</h3>
+  <form id="orderForm">
+    <input type="text" id="emri" placeholder="Emri" required>
+    <input type="tel" id="telefon" placeholder="Telefon" required>
+    <input type="text" id="adresa" placeholder="Adresa" required>
+    <button type="button" onclick="order()">Dërgo Porosinë</button>
+  </form>
+</section>
+
+<footer>© 2025 Shafran Premium</footer>
+
+<script is:inline>
+  let cart = [];
+  let total = 0;
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    total += price;
+    showNotification(name + ' u shtua në shportë!');
+    updateCart();
+  }
+
+  function updateCart() {
+    const list = document.getElementById('cartList');
+    list.innerHTML = '';
+
+    if (cart.length === 0) {
+      list.innerHTML = '<li style="text-align: center; color: #666;">Shporta është bosh</li>';
+    } else {
+      cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span>${item.name}</span>
+          <span>
+            <strong>${item.price}€</strong>
+            <button onclick="removeFromCart(${index})" style="margin-left: 10px; background: #ff4444; padding: 5px 10px; border-radius: 5px; font-size: 0.9rem; color: white; border: none; cursor: pointer;">Hiq</button>
+          </span>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById('total').innerText = 'Totali: ' + total + '€';
+  }
+
+  function removeFromCart(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+  }
+
+  function order() {
+    if (cart.length === 0) {
+      showNotification('Shporta është bosh!', 'error');
+      return;
+    }
+
+    const emri = document.getElementById('emri').value.trim();
+    const telefon = document.getElementById('telefon').value.trim();
+    const adresa = document.getElementById('adresa').value.trim();
+
+    if (!emri || !telefon || !adresa) {
+      showNotification('Ju lutem plotësoni të gjitha fushat!', 'error');
+      return;
+    }
+
+    const orderDetails = {
+      customer: { emri, telefon, adresa },
+      items: cart,
+      total: total,
+      date: new Date().toISOString()
+    };
+
+    console.log('Order submitted:', orderDetails);
+
+    showNotification('Porosia u dërgua me sukses! Do ju kontaktojmë së shpejti.', 'success');
+
+    cart = [];
+    total = 0;
+    updateCart();
+    document.getElementById('emri').value = '';
+    document.getElementById('telefon').value = '';
+    document.getElementById('adresa').value = '';
+  }
+
+  function showNotification(message, type = 'success') {
+    const existing = document.querySelector('.notification');
+    if (existing) existing.remove();
+
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.style.background = type === 'error' ? '#ff4444' : type === 'success' ? '#44aa44' : '#8b0000';
+    notification.textContent = message;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+      notification.style.animation = 'slideIn 0.3s ease reverse';
+      setTimeout(() => notification.remove(), 300);
+    }, 3000);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateCart();
+  });
+</script>
+</body>
+</html>

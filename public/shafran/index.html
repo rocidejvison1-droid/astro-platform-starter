@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shafran Premium</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h1>Shafran Premium</h1>
+  <div class="menu">
+    <button onclick="showSection('home')">Shtëpi</button>
+    <button onclick="showSection('products')">Produktet</button>
+    <button onclick="showSection('cart')">Shporta</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <h2>Mirë se vini në Shafran Premium</h2>
+  <p>
+    Shafrani është një nga erëzat më të çmuara në botë.
+    Përdoret në gatime, çajra dhe për shëndetin e trupit.
+  </p>
+
+  <h3>Si përdoret shafrani?</h3>
+  <ul>
+    <li>Infuzohet në ujë të ngrohtë për 10 minuta</li>
+    <li>Përdoret në oriz, mish, ëmbëlsira</li>
+    <li>Për çaj relaksues</li>
+  </ul>
+
+  <h3>Receta të shpejta</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1604908177522-432a03c91e42?w=400&h=300&fit=crop" alt="Oriz me Shafran">
+      <p>Oriz me Shafran</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?w=400&h=300&fit=crop" alt="Çaj Shafrani">
+      <p>Çaj Shafrani</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600180758890-6b94519f2ef6?w=400&h=300&fit=crop" alt="Maskë për Lëkurë">
+      <p>Maskë për Lëkurë</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <h2>Produktet Tona</h2>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400&h=300&fit=crop" alt="Shafran i Pastër">
+    <h3>Shafran i Pastër</h3>
+    <p>100% natyral – aromë intensive</p>
+    <strong>15€ / gram</strong>
+    <button onclick="addToCart('Shafran i Pastër', 15)">Shto në Shportë</button>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1604908554161-96b9b0e27d3b?w=400&h=300&fit=crop" alt="Çaj Shafrani">
+    <h3>Çaj Shafrani</h3>
+    <p>Për relaks dhe energji</p>
+    <strong>20€</strong>
+    <button onclick="addToCart('Çaj Shafrani', 20)">Shto në Shportë</button>
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="section">
+  <h2>Shporta</h2>
+  <ul id="cartList"></ul>
+  <h3 id="total">Totali: 0€</h3>
+
+  <h3>Porosit (Cash on Delivery)</h3>
+  <form id="orderForm">
+    <input type="text" id="emri" placeholder="Emri" required>
+    <input type="tel" id="telefon" placeholder="Telefon" required>
+    <input type="text" id="adresa" placeholder="Adresa" required>
+    <button type="button" onclick="order()">Dërgo Porosinë</button>
+  </form>
+</section>
+
+<footer>© 2025 Shafran Premium</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
